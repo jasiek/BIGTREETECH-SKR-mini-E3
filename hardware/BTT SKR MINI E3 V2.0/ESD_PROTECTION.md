@@ -6,6 +6,8 @@ These are proposed retrofits for the **V2.0**. Check actual component markings a
 
 **Blue** shows existing circuitry. **Orange with a + label** marks proposed soldered additions. The drawings omit unrelated connections. For the unidirectional TVS diodes shown, K is the cathode on the signal. The anode goes to the adjacent signal ground. Confirm polarity from the package drawing.
 
+**For hand soldering directly onto installed parts, use the [piggyback guide](#hand-soldered-clamps) first.** The series resistors in the adapter diagrams require an interrupted conductor and are omitted for this retrofit.
+
 ## 1. Check the printer before fitting another board
 
 1. Unplug mains, USB and all other power sources. Let the supply discharge. Work on a grounded dissipative mat with appropriate ESD precautions. Never use a deliberate spark as a test.
@@ -24,6 +26,39 @@ These are proposed retrofits for the **V2.0**. Check actual component markings a
 | Board stalls with all harnesses removed | Locate the failed startup stage first. Added clamps cannot repair a damaged MCU or EEPROM |
 
 Fit **one change at a time**. Use a small connector adapter with a ground plane where pads are too far apart. Route the incoming signal to the TVS pad first, then through any series resistor toward the board. Keep the return short and wide with a ground via beside the pad. Long flying leads add inductance. See [TI's ESD layout guide](https://www.ti.com/lit/an/slvaex9b/slvaex9b.pdf).
+
+## Hand-soldered clamps
+
+![Orange unidirectional TVS soldered across the blue capacitor end caps, cathode to signal and anode to ground](diagrams/piggyback.svg)
+
+The V2.0 has five convenient 100 nF capacitors connected between a signal and ground. Leave each capacitor installed. **Solder one unidirectional diode across its metal ends** only where both leads sit on exposed metal without bending or bridging. The RESET clamp protects the shared node locally. A connector clamp can intercept a discharge earlier.
+
+| Circuit | Piggyback site | Find it on the component side, motors at top | Check cathode continuity to |
+|---|---|---|---|
+| X | C1 | Left of R1 and R2 above X-STOP | J1.1 |
+| Y | C4 | Left of R3 and R4 above Y-STOP | J2.1 |
+| Z | C10 | Left of R5 and R7 above Z-STOP | J3.1 |
+| E0 switch | C13 | Between R8 and C33 above E0-STOP | J4.3 |
+| Shared RESET | C30 | Between R25 and the reset button | J11.5 |
+
+1. Disconnect every power source. With cables unplugged and capacitors discharged, identify the grounded end using J11.3. Confirm the other end has direct continuity to the listed signal. Stop if the measurements disagree. Never use a nearby pull-up or series resistor as the mounting site.
+2. **Dry-fit before ordering in quantity.** The [top artwork](Hardware/BTT%20SKR%20MINI%20E3%20V2.0top.pdf) suggests about 1.6 mm between pad centers at all five locations, scaled against J11. Actual exposed end-cap spacing and height must be checked on the board. Start with SOD-523 for these sites. SOD-323 is easier to handle but generally better suited to adjacent header solder joints.
+3. Under magnification, flux both ends, tack one lead with fine solder and let it cool. Check alignment, then solder the other end. Avoid prolonged heat, pressure on the ceramic and solder bridges to adjacent parts. If the part rocks or needs a solder blob to span a gap, use the connector option instead.
+4. Inspect both joints and check for a new short before applying power. Verify the idle voltage and switching or reset function after each addition. A piggyback clamp adds no series impedance.
+
+**Shopping list for the five sites:** five [ESD321DYAR](https://www.ti.com/lit/ds/symlink/esd321.pdf) for RESET and four verified 3.3 V switch inputs. Omit unused inputs. Use only one clamp at C30 even with both displays connected. No extra resistors or capacitors are needed for this version.
+
+### Hand-solderable alternatives
+
+| Application | Part and datasheet | Placement limits |
+|---|---|---|
+| 3.3 V signal, compact | [TI ESD321DYAR](https://www.ti.com/lit/ds/symlink/esd321.pdf) · SOD-523, 3.6 V standoff | First choice for C1, C4, C10, C13 and C30. Choose DYA, avoid the leadless DPY version. |
+| 3.3 V signal, larger leads | [Nexperia PESD3V3U1UA](https://assets.nexperia.com/documents/data-sheet/PESD3V3U1UA.pdf) · SOD-323, 3.3 V standoff | Try across connector signal and GND after checking fit. Use only if maximum normal signal voltage stays within 3.3 V including tolerance. |
+| 5 V signal, compact | [TI TPD1E05U06DYAR](https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf) · SOD-523, 5.5 V standoff | Only where an existing signal-to-ground footprint fits. No such filter capacitor is shown for J5. |
+| 5 V signal, larger leads | [Nexperia PESD5V0U1UA](https://assets.nexperia.com/documents/data-sheet/PESD5V0U1UA_UB_UL.pdf) · SOD-323, 5 V standoff | Adjacent header pads only if the signal never exceeds 5 V in normal operation. |
+| Two data lines on a separate board | [ST USBLC6-2SC6](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) · SOT-23-6 | Hand-solderable USB alternative with VBUS and GND connections. Requires a dedicated layout. Do not stack on RV3–RV5. |
+
+For a header installation, dry-fit on the **underside** and verify clearance to the enclosure. Use the signal/GND pairs in section 4. At J5 the adjacent pairs are **1/2** and **3/2**. Both share pin 2. Check mechanical clearance for two diodes and avoid pin 4 (power). If either cannot fit, use an adapter. SOD-123 packages generally overhang these capacitor sites. Multi-pin SOT-23 parts cannot substitute directly for a two-terminal clamp.
 
 ## 3. Display and RESET
 
@@ -68,7 +103,7 @@ Only junction dots indicate connections. The V2.0 drawing places RV3 on VBUS, RV
 - **12/24 V input** has F1 and a reverse-polarity path. Do not fit a generic 24 V TVS solely by nominal voltage. Measure the maximum supply and transient waveform, then check clamp voltage at actual pulse current against every load, including the [TMC2209](https://www.analog.com/en/products/tmc2209.html), regulator and capacitors. Check fuse coordination and pulse energy. Leave this change out until the measurements support it.
 - **MicroSD and motors** need separate investigation if implicated. Keep the card opening shielded from fingers where practicable. Do not fit logic-level clamps to motor, fan or heater outputs.
 
-## Parts for the proposed adapters
+## Optional adapter parts (separate PCB only)
 
 Each link opens a manufacturer datasheet. Quantities are per protected line unless indicated. Alternatives require a fresh pinout, footprint, leakage, clamping and capacitance check. The component's IEC rating does not establish system immunity.
 
@@ -77,9 +112,9 @@ Each link opens a manufacturer datasheet. Quantities are per protected line unle
 | D1 · 3.3 V logic, one unidirectional channel | [TI ESD321](https://www.ti.com/lit/ds/symlink/esd321.pdf), 3.6 V standoff, SOD-523 option | [TI ESD351](https://www.ti.com/lit/ds/symlink/esd351.pdf), 3.6 V, DFN1006 |
 | D2 · 5 V logic, one channel | [TI TPD1E05U06](https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf), 5.5 V, unidirectional | [TI TPD1E10B06](https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf), bidirectional, 12 pF, slow lines only after checking negative clamping |
 | D3 · four channels on a PCB | [TI TPD4E05U06](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf), 5.5 V | Four [TPD1E05U06](https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf) singles with revised layout |
-| Series resistors · 330 Ω RESET, 100 Ω probe, optional 33 Ω display | [Vishay CRCW0805 e3](https://www.vishay.com/docs/20035/dcrcwe3.pdf), 1% | [Vishay CRCW0603 e3](https://www.vishay.com/docs/20035/dcrcwe3.pdf), 1%, smaller pads |
+| Series resistors · 330 Ω RESET, 100 Ω probe, optional 33 Ω display | [Vishay CRCW0805 e3](https://www.vishay.com/docs/20035/dcrcwe3.pdf), 1% | [Vishay CRCW1206 e3](https://www.vishay.com/docs/20035/dcrcwe3.pdf), 1%, larger pads |
 
-For example, one RESET branch, three passive switches and two verified 3.3 V probe signals require six D1 channels, one 330 Ω and two 100 Ω resistors if both probe resistors are fitted. D3 replaces groups of discrete channels where appropriate. Standoff voltage is the normal operating limit, not the residual voltage during a strike.
+For an adapter build, one RESET branch, three passive switches and two verified 3.3 V probe signals require six D1 channels, one 330 Ω and two 100 Ω resistors if both probe resistors are fitted. D3 replaces groups of discrete channels where appropriate. Standoff voltage is the normal operating limit, not the residual voltage during a strike.
 
 ## Acceptance checks
 

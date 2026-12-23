@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="300" viewBox="0 0 940 300">
+<rect width="940" height="300" rx="14" fill="#fafbff"/>
+<g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#155499">
+<text x="470" y="33" font-weight="bold">Side view · one clamp in parallel with the fitted capacitor</text>
+<rect x="115" y="218" width="710" height="12" fill="#155499"/>
+<rect x="305" y="157" width="330" height="60" rx="5" fill="#dbeafe" stroke="#155499" stroke-width="3"/>
+<path d="M305 158h55v58h-55z M580 158h55v58h-55z" fill="#155499"/>
+<text x="470" y="194">Existing 100 nF</text>
+<g fill="#b33c00">
+<path d="M315 158v-19h53v-26h204v26h53v19h-66v-24H381v24z"/>
+<rect x="355" y="86" width="230" height="58" rx="6"/>
+<rect x="374" y="86" width="9" height="58" fill="#fff"/>
+<text x="470" y="121" fill="#fff">+ TVS</text>
+<text x="207" y="113">K · cathode</text>
+<text x="730" y="113">A · anode</text>
+<path d="M275 107H350 M590 107H665" stroke="#b33c00" stroke-width="2"/>
+</g>
+<text x="330" y="256">Signal</text><text x="610" y="256">GND</text>
+<text x="470" y="284" font-size="16">Illustrative orientation only · identify both ends by continuity before soldering</text>
+</g></svg>
