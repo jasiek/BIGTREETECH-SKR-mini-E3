@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="320" viewBox="0 0 940 320">
+<rect width="940" height="320" rx="14" fill="#fafbff"/>
+<text x="115" y="298" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="16">BLUE  /  fitted</text>
+<text x="350" y="298" text-anchor="middle" fill="#b33c00" font-family="sans-serif" font-size="16">ORANGE  /  add</text>
+<text x="104" y="76" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">J5 signal</text>
+<path d="M52 100H210" fill="none" stroke="#155499" stroke-width="3"/>
+<circle cx="52" cy="100" r="5" fill="#155499"/>
+<circle cx="210" cy="100" r="5" fill="#b33c00"/>
+<path d="M210 100V159 M194 153l5 6h22l5 6 M194 186h32l-16 -27z M210 186V239" fill="none" stroke="#b33c00" stroke-width="3"/>
+<path d="M190 239h40m-33 7h26m-19 7h12" fill="none" stroke="#b33c00" stroke-width="3"/>
+<text x="118" y="178" text-anchor="middle" fill="#b33c00" font-family="sans-serif" font-size="17">+ TVS</text>
+<text x="117" y="202" text-anchor="middle" fill="#b33c00" font-family="sans-serif" font-size="15">K to signal</text>
+<path d="M210 100H325 M405 100H470" fill="none" stroke="#b33c00" stroke-width="3"/>
+<path d="M325 100v-11h80v22h-80v-11" fill="none" stroke="#b33c00" stroke-width="3"/>
+<text x="365" y="76" text-anchor="middle" fill="#b33c00" font-family="sans-serif" font-size="17">+ 100 Ω</text>
+<path d="M470 100H840" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="370" y="135" text-anchor="middle" fill="#b33c00" font-family="sans-serif" font-size="15">Inline adapter</text>
+<circle cx="840" cy="100" r="5" fill="#155499"/>
+<text x="838" y="76" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">PC14 or PA1</text>
+<text x="725" y="298" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="16">Ground symbols share local GND</text>
+</svg>

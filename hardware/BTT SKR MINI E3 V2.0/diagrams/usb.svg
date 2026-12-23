@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="320" viewBox="0 0 940 320">
+<rect width="940" height="320" rx="14" fill="#fafbff"/>
+<text x="115" y="298" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="16">BLUE  /  fitted</text>
+<text x="350" y="298" text-anchor="middle" fill="#b33c00" font-family="sans-serif" font-size="16">ORANGE  /  add</text>
+<text x="470" y="298" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17"></text>
+<text x="725" y="298" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="16">Existing USB network only</text>
+<text x="84" y="54" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">D+</text>
+<path d="M135 48H550" fill="none" stroke="#155499" stroke-width="3"/>
+<path d="M550 48v-11h80v22h-80v-11 M630 48H790" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="590" y="31" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">R29 27 Ω</text>
+<text x="840" y="54" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">PA12</text>
+<text x="84" y="115" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">D−</text>
+<path d="M135 109H550" fill="none" stroke="#155499" stroke-width="3"/>
+<path d="M550 109v-11h80v22h-80v-11 M630 109H790" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="590" y="92" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">R30 27 Ω</text>
+<text x="840" y="115" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">PA11</text>
+<text x="84" y="176" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">VBUS</text>
+<path d="M135 170H550" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="620" y="176" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">USB 5 V</text>
+<circle cx="200" cy="48" r="5" fill="#155499"/>
+<path d="M200 48V192m-26 0h52v30h-52z M200 222V240" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="200" y="213" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">RV5</text>
+<circle cx="200" cy="240" r="5" fill="#155499"/>
+<circle cx="310" cy="109" r="5" fill="#155499"/>
+<path d="M310 109V192m-26 0h52v30h-52z M310 222V240" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="310" y="213" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">RV4</text>
+<circle cx="310" cy="240" r="5" fill="#155499"/>
+<circle cx="420" cy="170" r="5" fill="#155499"/>
+<path d="M420 170V192m-26 0h52v30h-52z M420 222V240" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="420" y="213" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">RV3</text>
+<circle cx="420" cy="240" r="5" fill="#155499"/>
+<text x="78" y="245" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">USB shell</text>
+<path d="M135 240H600 M600 220v40 M612 220v40 M612 240h120v20" fill="none" stroke="#155499" stroke-width="3"/>
+<path d="M712 260h40m-33 7h26m-19 7h12" fill="none" stroke="#155499" stroke-width="3"/>
+<text x="605" y="213" text-anchor="middle" fill="#155499" font-family="sans-serif" font-size="17">C41 4.7 nF</text>
+</svg>
